@@ -3,13 +3,16 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Theos
+      - name: Install Dependencies & Theos
         run: |
-          git clone --recursive https://github.com $HOME/theos
-          curl -LO https://github.com
+          sudo apt-get update
+          sudo apt-get install -y fakeroot clang llvm lld unzip curl git
+          GH="https://github.com"
+          git clone --recursive "$GH/theos/theos.git" $HOME/theos
+          curl -LO "$GH/theos/sdks/archive/refs/heads/master.zip"
           unzip -q master.zip
           mv sdks-master/*.sdk $HOME/theos/sdks/
       - name: Compile Dylib
