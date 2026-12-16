@@ -19,14 +19,13 @@ jobs:
             fi
           done
           ln -sf $(command -v ld64.lld) $HOME/theos/toolchain/linux/iphone/bin/ld
-          ln -sf $(command -v ld64.lld) $HOME/theos/toolchain/linux/iphone/bin/ld64.lld
           curl -LO "$GH/theos/sdks/archive/refs/heads/master.zip"
           unzip -q master.zip
           mv sdks-master/*.sdk $HOME/theos/sdks/
       - name: Compile Dylib
         run: |
           export THEOS=$HOME/theos
-          make
+          make TARGET_LDFLAGS="-fuse-ld=lld"
       - name: Upload Dylib
         uses: actions/upload-artifact@v4
         with:
