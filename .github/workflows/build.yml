@@ -18,7 +18,8 @@ jobs:
               ln -sf $(command -v $tool) $HOME/theos/toolchain/linux/iphone/bin/$tool
             fi
           done
-          ln -sf $(command -v ld.lld) $HOME/theos/toolchain/linux/iphone/bin/ld
+          ln -sf $(command -v ld64.lld) $HOME/theos/toolchain/linux/iphone/bin/ld
+          ln -sf $(command -v ld64.lld) $HOME/theos/toolchain/linux/iphone/bin/ld64.lld
           curl -LO "$GH/theos/sdks/archive/refs/heads/master.zip"
           unzip -q master.zip
           mv sdks-master/*.sdk $HOME/theos/sdks/
