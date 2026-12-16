@@ -1,0 +1,11 @@
+TARGET := iphone:clang:latest:15.0
+ARCHS = arm64
+
+include $(THEOS)/makefiles/common.mk
+
+TWEAK_NAME = Clean808
+Clean808_FILES = Tweak.x
+Clean808_FRAMEWORKS = AudioToolbox CoreAudio AVFoundation
+Clean808_CFLAGS = -fobjc-arc
+
+include $(THEOS_MAKE_PATH)/tweak.mk
