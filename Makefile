@@ -5,7 +5,7 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = Clean808
 Clean808_FILES = Tweak.x
-Clean808_FRAMEWORKS = AudioToolbox CoreAudio AVFoundation
+Clean808_FRAMEWORKS = AudioToolbox CoreAudio AVFoundation UIKit
 Clean808_CFLAGS = -fobjc-arc
 Clean808_LDFLAGS = -fuse-ld=lld
 
