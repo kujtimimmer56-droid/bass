@@ -1,0 +1,9 @@
+Package: com.custom.clean808
+Name: Clean808
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Raw un-limited 808 sub-bass & headroom EQ for Spotify
+Maintainer: Custom
+Author: Custom
+Section: Tweaks
+Depends: mobilesubstrate
