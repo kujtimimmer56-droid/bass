@@ -1,0 +1,23 @@
+name: Build Clean808
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          curl -LO https://github.com
+          unzip -q master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
+      - name: Compile Dylib
+        run: |
+          export THEOS=$HOME/theos
+          make
+      - name: Upload Dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: Clean808-dylib
+          path: .theos/obj/debug/Clean808.dylib
