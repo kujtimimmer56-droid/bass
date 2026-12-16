@@ -13,21 +13,24 @@ jobs:
           GH="https://github.com"
           git clone --recursive "$GH/theos/theos.git" $HOME/theos
           mkdir -p $HOME/theos/toolchain/linux/iphone/bin
-          for tool in clang clang++ ldid strip ar nm objdump ranlib; do
+          for tool in clang clang++ strip ar nm objdump ranlib; do
             if command -v $tool >/dev/null 2>&1; then
               ln -sf $(command -v $tool) $HOME/theos/toolchain/linux/iphone/bin/$tool
             fi
           done
           ln -sf $(command -v ld64.lld) $HOME/theos/toolchain/linux/iphone/bin/ld
+          sudo curl -fsSL "$GH/ProcursusTeam/ldid/releases/latest/download/ldid_linux_x86_64" -o /usr/local/bin/ldid
+          sudo chmod +x /usr/local/bin/ldid
+          ln -sf /usr/local/bin/ldid $HOME/theos/toolchain/linux/iphone/bin/ldid
           curl -LO "$GH/theos/sdks/archive/refs/heads/master.zip"
           unzip -q master.zip
           mv sdks-master/*.sdk $HOME/theos/sdks/
       - name: Compile Dylib
         run: |
           export THEOS=$HOME/theos
-          make TARGET_LDFLAGS="-fuse-ld=lld"
+          make
       - name: Upload Dylib
         uses: actions/upload-artifact@v4
         with:
           name: Clean808-dylib
-          path: .theos/obj/debug/arm64/Clean808.dylib
+          path: .theos/obj/debug/Clean808.dylib
