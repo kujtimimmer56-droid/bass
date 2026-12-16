@@ -6,21 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Dependencies & Theos
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fakeroot clang llvm lld unzip curl git
-          GH="https://github.com"
-          git clone --recursive "$GH/theos/theos.git" $HOME/theos
-          curl -LO "$GH/theos/sdks/archive/refs/heads/master.zip"
-          unzip -q master.zip
-          mv sdks-master/*.sdk $HOME/theos/sdks/
+      - name: Setup Theos
+        uses: theos/theos-action@v1
       - name: Compile Dylib
-        run: |
-          export THEOS=$HOME/theos
-          make
+        run: make
       - name: Upload Dylib
         uses: actions/upload-artifact@v4
         with:
           name: Clean808-dylib
-          path: .theos/obj/debug/Clean808.dylib
+          path: .theos/obj/debug/arm64/Clean808.dylib
