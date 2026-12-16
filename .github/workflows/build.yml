@@ -6,10 +6,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Theos
-        uses: theos/theos-action@v1
+      - name: Install Theos & Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot clang llvm lld unzip curl git perl
+          GH="https://github.com"
+          git clone --recursive "$GH/theos/theos.git" $HOME/theos
+          mkdir -p $HOME/theos/toolchain/linux/iphone/bin
+          for tool in clang clang++ ldid strip ar nm objdump ranlib; do
+            if command -v $tool >/dev/null 2>&1; then
+              ln -sf $(command -v $tool) $HOME/theos/toolchain/linux/iphone/bin/$tool
+            fi
+          done
+          ln -sf $(command -v ld.lld) $HOME/theos/toolchain/linux/iphone/bin/ld
+          curl -LO "$GH/theos/sdks/archive/refs/heads/master.zip"
+          unzip -q master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
       - name: Compile Dylib
-        run: make
+        run: |
+          export THEOS=$HOME/theos
+          make
       - name: Upload Dylib
         uses: actions/upload-artifact@v4
         with:
